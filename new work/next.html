@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(180deg,#1b1f3b,#0b1020);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial,sans-serif;
+  overflow:hidden;
+}
+
+/* ✨ Stars */
+.star{
+  position:fixed;
+  width:2px;
+  height:2px;
+  background:white;
+  animation:twinkle 3s infinite;
+}
+@keyframes twinkle{
+  50%{opacity:.3;}
+}
+
+/* 💌 Card */
+.card{
+  width:90%;
+  max-width:360px;
+  background:#141736;
+  padding:25px;
+  border-radius:30px;
+  text-align:center;
+  box-shadow:0 0 50px rgba(255,100,200,.4);
+}
+
+h2{
+  color:#ffb3d9;
+  margin-bottom:15px;
+  font-size:22px;
+  text-shadow:0 0 10px rgba(255,255,255,.4);
+}
+
+p{
+  color:#eee;
+  font-size:14px;
+  line-height:1.8;
+  margin-bottom:20px;
+}
+
+/* 💖 Heart */
+.heart{
+  font-size:40px;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+  50%{transform:scale(1.2);}
+}
+
+/* 🔘 Button */
+.btn{
+  display:block;
+  padding:12px;
+  background:linear-gradient(90deg,#ff2aa1,#9d4edd);
+  color:white;
+  text-decoration:none;
+  border-radius:30px;
+  box-shadow:0 0 20px rgba(255,0,200,.6);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="heart">❤️</div>
+
+  <h2>نوري حبيبة ميدوو</h2>
+
+  <p>
+    احلي حد هدخل بيه السنة الجديدة<br>
+    ربنا يخليكي ليا دايمًا<br>
+    وان شاء الله تكون سنة سعيدة عليكي<br>
+    وأحلى سنة عشان سواااا ✨<br><br>
+
+    انتي سبب كل حاجة حلوة<br>
+    بحبك 💖
+  </p>
+
+  <a href="message.html" class="btn">🎄 آخر مفاجأة 🎄</a>
+</div>
+
+<script>
+// ✨ Stars effect
+for(let i=0;i<40;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDelay=Math.random()*3+"s";
+  document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>

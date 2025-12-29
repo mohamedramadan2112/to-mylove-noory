@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>البداية</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Cairo', sans-serif;
+  background: radial-gradient(circle, #0f2027, #203a43, #2c5364);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.box {
+  text-align: center;
+  animation: fade 1.5s ease;
+}
+
+h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.timer {
+  font-size: 32px;
+  margin-top: 15px;
+  color: #ffb6c1;
+}
+
+@keyframes fade {
+  from {opacity: 0; transform: scale(0.85);}
+  to {opacity: 1; transform: scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>سنة جديدة… وإحنا سوا 💞</h1>
+  <p>فاضل على 2026</p>
+  <div class="timer" id="count"></div>
+</div>
+
+<script>
+const target = new Date("January 1, 2026 00:00:00").getTime();
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const diff = target - now;
+
+  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const m = Math.floor((diff / (1000 * 60)) % 60);
+  const s = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("count").innerHTML =
+    `${d} يوم ${h} ساعة ${m} دقيقة ${s} ثانية`;
+}, 1000);
+</script>
+
+</body>
+</html>
